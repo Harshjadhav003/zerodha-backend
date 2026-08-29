@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: backend-deployment
+  labels:
+    app: backend
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: backend
+
+  template:
+    metadata:
+      labels:
+        app: backend
+
+    spec:
+      containers:
+        - name: backend
+          image: harshjadhav003/docker-setup-backend:latest
+
+          ports:
+            - containerPort: 3002
+
+          env:
+            # Normal configuration
+            - name: NODE_ENV
+              value: "production"
+
+            - name: REDIS_HOST
+              value: "redis-13909.crce286.ap-south-1-1.ec2.cloud.redislabs.com"
+
+            - name: REDIS_PORT
+              value: "13909"
+
+            # Secrets
+            - name: MONGO_URL
+              valueFrom:
+                secretKeyRef:
+                  name: backend-secret
+                  key: MONGO_URL
+
+            - name: TOKEN_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: backend-secret
+                  key: TOKEN_KEY
+
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: backend-secret
+                  key: REDIS_PASSWORD
