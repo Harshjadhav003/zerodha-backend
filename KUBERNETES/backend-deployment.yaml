@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: harshjadhav003/docker-setup-backend:latest
+          image: harshjadhav003/docker-setup-backend:v2
 
           ports:
             - containerPort: 3002
@@ -29,7 +29,7 @@ spec:
           env:
             # Normal configuration
             - name: NODE_ENV
-              value: "production"
+              value: "development"
 
             - name: REDIS_HOST
               value: "redis-13909.crce286.ap-south-1-1.ec2.cloud.redislabs.com"

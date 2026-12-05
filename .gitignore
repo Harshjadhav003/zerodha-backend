@@ -1,3 +1,8 @@
 node_modules/
 .env
-.env.*
+.env.*KUBERNETES/mongodb-redis-secret.yaml
+
+
+KUBERNETES/mongodb-redis-secret.yaml
+.env.production
+.env.docker

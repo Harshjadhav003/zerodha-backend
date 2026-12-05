@@ -29,6 +29,8 @@ const app = express();
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
+  "http://zerodha.local",
+  "http://dashboard.zerodha.local",
   "https://zerodha-iota-azure.vercel.app",
   "https://zerodha-dashboard-iota.vercel.app",
 ];
