@@ -33,6 +33,8 @@ const allowedOrigins = [
   "http://dashboard.zerodha.local",
   "https://zerodha-iota-azure.vercel.app",
   "https://zerodha-dashboard-iota.vercel.app",
+  "http://zerodha.16-178-62-120.sslip.io",
+  "http://dashboard.16-178-62-120.sslip.io",
 ];
 
 /* =========================
